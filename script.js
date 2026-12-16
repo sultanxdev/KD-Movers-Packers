@@ -66,6 +66,14 @@ const previewBox = document.querySelector('#quote-preview');
 const openWaLink = document.querySelector('#open-whatsapp-link');
 const copyBtn = document.querySelector('#copy-quote-btn');
 
+const heroForm = document.querySelector('#hero-quote-form');
+const heroFromInput = document.querySelector('#hero-from');
+const heroToInput = document.querySelector('#hero-to');
+const heroServiceSelect = document.querySelector('#hero-service');
+const heroPhoneInput = document.querySelector('#hero-phone');
+const heroMoveSizeInput = document.querySelector('#hero-move-size');
+const heroErrorBox = document.querySelector('#hero-error');
+
 function scrollToQuote(focusEl) {
   const quoteSection = document.querySelector('#quote');
   if (quoteSection) {
@@ -110,21 +118,79 @@ routeChips.forEach((chip) => {
   });
 });
 
-const sizeChips = document.querySelectorAll('[data-move-size]');
-sizeChips.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    const value = chip.getAttribute('data-move-size') || '';
-    const isPressed = chip.getAttribute('aria-pressed') === 'true';
-
-    sizeChips.forEach((other) => other.setAttribute('aria-pressed', 'false'));
-    if (isPressed) {
-      if (moveSizeInput) moveSizeInput.value = '';
-    } else {
-      chip.setAttribute('aria-pressed', 'true');
-      if (moveSizeInput) moveSizeInput.value = value;
-    }
+function wireMoveSizeChips(selector, hiddenInput) {
+  const chips = document.querySelectorAll(selector);
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const value = chip.getAttribute('data-move-size') || chip.getAttribute('data-hero-size') || '';
+      const isPressed = chip.getAttribute('aria-pressed') === 'true';
+      chips.forEach((other) => other.setAttribute('aria-pressed', 'false'));
+      if (isPressed) {
+        if (hiddenInput) hiddenInput.value = '';
+      } else {
+        chip.setAttribute('aria-pressed', 'true');
+        if (hiddenInput) hiddenInput.value = value;
+      }
+    });
   });
-});
+}
+
+wireMoveSizeChips('[data-move-size]', moveSizeInput);
+wireMoveSizeChips('[data-hero-size]', heroMoveSizeInput);
+
+function buildWhatsAppUrl(lines) {
+  const message = lines.filter(Boolean).join('\n');
+  return {
+    message,
+    url: `https://wa.me/919599848914?text=${encodeURIComponent(message)}`
+  };
+}
+
+if (heroForm) {
+  heroForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const from = (heroFromInput?.value || '').trim();
+    const to = (heroToInput?.value || '').trim();
+    const service = (heroServiceSelect?.value || '').trim();
+    const phone = (heroPhoneInput?.value || '').trim();
+    const moveSize = (heroMoveSizeInput?.value || '').trim();
+    const digitsOnly = phone.replace(/\D/g, '');
+
+    let err = '';
+    if (!from || !to) {
+      err = 'Please enter both pickup and drop locations.';
+      (!from ? heroFromInput : heroToInput)?.focus();
+    } else if (digitsOnly.length < 10) {
+      err = 'Please enter a valid 10-digit mobile number.';
+      heroPhoneInput?.focus();
+    }
+
+    if (err) {
+      if (heroErrorBox) {
+        heroErrorBox.textContent = err;
+        heroErrorBox.hidden = false;
+      }
+      return;
+    }
+
+    if (heroErrorBox) {
+      heroErrorBox.hidden = true;
+      heroErrorBox.textContent = '';
+    }
+
+    const { url } = buildWhatsAppUrl([
+      'Hello KD Movers and Packers, I would like a moving quote.',
+      '',
+      `Phone: ${phone}`,
+      `Service: ${service}`,
+      moveSize ? `Move size: ${moveSize}` : '',
+      `Moving from: ${from}`,
+      `Moving to: ${to}`
+    ]);
+
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+}
 
 if (quoteForm) {
   quoteForm.addEventListener('submit', (event) => {
@@ -138,10 +204,9 @@ if (quoteForm) {
     const date = (dateInput?.value || '').trim();
     const moveSize = (moveSizeInput?.value || '').trim();
     const details = (document.querySelector('#quote-details')?.value || '').trim();
-
     const digitsOnly = phone.replace(/\D/g, '');
-    let validationError = '';
 
+    let validationError = '';
     if (!name) {
       validationError = 'Please enter your name.';
       nameInput?.focus();
@@ -169,7 +234,7 @@ if (quoteForm) {
       errorBox.textContent = '';
     }
 
-    const message = [
+    const { message, url } = buildWhatsAppUrl([
       'Hello KD Movers and Packers, I would like a moving quote.',
       '',
       `Name: ${name}`,
@@ -180,19 +245,15 @@ if (quoteForm) {
       `Moving to: ${to}`,
       date ? `Preferred move date: ${date}` : '',
       details ? `Additional details: ${details}` : ''
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    const waUrl = `https://wa.me/919599848914?text=${encodeURIComponent(message)}`;
+    ]);
 
     if (previewBox && openWaLink && resultBox) {
       previewBox.textContent = message;
-      openWaLink.href = waUrl;
+      openWaLink.href = url;
       resultBox.hidden = false;
     }
 
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    window.open(url, '_blank', 'noopener,noreferrer');
   });
 }
 
