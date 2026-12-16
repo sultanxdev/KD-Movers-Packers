@@ -28,6 +28,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
+  overflow-x: clip;
 }
 
 body {
@@ -311,13 +312,15 @@ h3 {
 
 .hero-badge {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   padding: 6px 12px;
   border-radius: 6px;
   background: rgba(147, 197, 253, 0.14);
   border: 1px solid rgba(147, 197, 253, 0.28);
   color: #bfdbfe;
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -894,10 +897,16 @@ h3 {
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
   padding: 14px 16px;
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.05);
+}
+
+.direct-row > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 a.direct-row:hover {
@@ -1230,7 +1239,7 @@ a.direct-row:hover {
   display: grid;
   grid-template-columns: 1.05fr 1.25fr;
   gap: 48px;
-  padding-bottom: 220px;
+  padding-bottom: 290px;
 }
 
 .brand-scenic .brand-mark {
@@ -1265,8 +1274,10 @@ a.direct-row:hover {
   display: inline-flex;
   align-items: flex-start;
   gap: 10px;
+  max-width: 100%;
   font-size: 0.9375rem;
   color: #dbe8f6;
+  overflow-wrap: anywhere;
 }
 
 .scenic-contact-list a:hover {
