@@ -107,7 +107,7 @@
   <g transform="translate(655, 482)">
     <ellipse cx="105" cy="86" rx="108" ry="11" fill="#0b1728" opacity="0.42"/>
     <rect x="8" y="8" width="142" height="68" rx="4" fill="#f7f2e7" stroke="#152b47" stroke-width="2"/>
-    <rect x="8" y="54" width="142" height="10" fill="#c24d2c"/>
+    <rect x="8" y="54" width="142" height="10" fill="#1747b8"/>
     <text x="26" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#152b47" letter-spacing="-0.5">KD</text>
     <text x="64" y="41" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#3b5878" letter-spacing="1.2">MOVERS</text>
     <path d="M150 22 H188 C196 22 203 28 206 38 L212 56 V76 H150 V22 Z" fill="#e8eef7" stroke="#152b47" stroke-width="2" stroke-linejoin="round"/>
@@ -135,7 +135,7 @@
       <ellipse cx="14" cy="73" rx="14" ry="4" fill="#152b47" opacity="0.22"/>
       <rect x="7" y="42" width="6" height="28" rx="2" fill="#183252"/>
       <rect x="16" y="42" width="6" height="28" rx="2" fill="#183252"/>
-      <path d="M4 20 C4 14 25 14 25 20 L27 44 H2 Z" fill="#c24d2c" stroke="#152b47" stroke-width="1.6"/>
+      <path d="M4 20 C4 14 25 14 25 20 L27 44 H2 Z" fill="#1747b8" stroke="#152b47" stroke-width="1.6"/>
       <circle cx="14.5" cy="9" r="6.5" fill="#e8c3a0" stroke="#152b47" stroke-width="1.6"/>
       <path d="M8 7 C10 2 20 2 22 7 Z" fill="#152b47"/>
     </g>

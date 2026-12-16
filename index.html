@@ -78,87 +78,89 @@
 
   <main id="main">
     <section class="hero-section" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Faridabad Sec-21D · Delhi NCR · Domestic India</p>
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/hero-bg.jpg" alt="" width="1672" height="941" fetchpriority="high">
+      </div>
+
+      <div class="container hero-stage">
+        <div class="hero-center">
+          <p class="hero-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Faridabad Sec-21D · Delhi NCR · Domestic India</span>
+          </p>
+
           <h1>Careful packing and reliable moves across India.</h1>
+
           <p class="hero-lead">
             Household shifting, office moves, quilted furniture padding, and vehicle transport—quoted clearly in writing before move day.
           </p>
 
-          <div class="hero-actions">
-            <a class="button button-ink" href="tel:+919599848914">Call +91 95998 48914</a>
-            <a class="button button-whatsapp" href="https://wa.me/919599848914?text=Hello%20KD%20Movers%20and%20Packers%2C%20I%27d%20like%20a%20moving%20quote." target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-          </div>
-
-          <dl class="hero-meta">
-            <div>
-              <dt>Local office</dt>
-              <dd>Sec-21D, Faridabad</dd>
+          <form class="hero-bar" id="hero-quote-form" novalidate aria-label="Quick moving quote">
+            <div class="bar-field">
+              <label for="hero-from">Pickup</label>
+              <input id="hero-from" name="from" type="text" list="ncr-places" placeholder="e.g. Faridabad" required>
             </div>
-            <div>
-              <dt>Before booking</dt>
-              <dd>Written scope &amp; quote</dd>
-            </div>
-            <div>
-              <dt>Direct crew</dt>
-              <dd>No third-party brokers</dd>
-            </div>
-          </dl>
-        </div>
 
-        <form class="estimate-panel" id="hero-quote-form" novalidate>
-          <div class="panel-head">
-            <h2>Quick moving estimate</h2>
-            <p>Takes 30 seconds · Opens in WhatsApp for review</p>
-          </div>
-
-          <div class="segmented-row" role="group" aria-label="Quick move size">
-            <button type="button" class="seg-btn" data-hero-size="1 BHK" aria-pressed="false">1 BHK</button>
-            <button type="button" class="seg-btn" data-hero-size="2 BHK" aria-pressed="false">2 BHK</button>
-            <button type="button" class="seg-btn" data-hero-size="3+ BHK" aria-pressed="false">3+ BHK</button>
-            <button type="button" class="seg-btn" data-hero-size="Office" aria-pressed="false">Office</button>
-            <button type="button" class="seg-btn" data-hero-size="Vehicle" aria-pressed="false">Vehicle</button>
-          </div>
-          <input type="hidden" id="hero-move-size" name="moveSize" value="">
-
-          <div class="form-row">
-            <div class="field">
-              <label for="hero-from">Pickup city / sector</label>
-              <input id="hero-from" name="from" type="text" list="ncr-places" placeholder="e.g. Sec-21D, Faridabad" required>
+            <div class="bar-field">
+              <label for="hero-to">Destination</label>
+              <input id="hero-to" name="to" type="text" list="ncr-places" placeholder="e.g. Gurugram" required>
             </div>
-            <div class="field">
-              <label for="hero-to">Drop city / area</label>
-              <input id="hero-to" name="to" type="text" list="ncr-places" placeholder="e.g. Gurugram / Noida" required>
-            </div>
-          </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="hero-service">Service type</label>
+            <div class="bar-field">
+              <label for="hero-service">Move type</label>
               <select id="hero-service" name="service" required>
-                <option value="Household shifting" selected>Household shifting</option>
-                <option value="Office relocation">Office relocation</option>
-                <option value="Packing and moving">Packing &amp; moving</option>
-                <option value="Vehicle transportation">Vehicle transport</option>
-                <option value="Domestic relocation">Domestic relocation</option>
+                <option value="Household shifting (1 BHK)">1 BHK Home</option>
+                <option value="Household shifting (2 BHK)" selected>2 BHK Home</option>
+                <option value="Household shifting (3+ BHK)">3+ BHK Home</option>
+                <option value="Office relocation">Office Shift</option>
+                <option value="Vehicle transportation">Car / Bike</option>
+                <option value="Packing and moving">Packing &amp; Fragile</option>
+                <option value="Domestic relocation">Outstation / Other</option>
               </select>
             </div>
-            <div class="field">
+
+            <div class="bar-field">
               <label for="hero-phone">Mobile number</label>
               <input id="hero-phone" name="phone" type="tel" inputmode="tel" placeholder="10-digit number" required>
             </div>
+
+            <button type="submit" class="button button-accent bar-submit">Get Quote →</button>
+          </form>
+
+          <p class="form-error hero-bar-error" id="hero-error" role="alert" hidden></p>
+
+          <div class="hero-subactions">
+            <a class="hero-action-link hero-action-call" href="tel:+919599848914">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Call +91 95998 48914</span>
+            </a>
+            <a class="hero-action-link hero-action-wa" href="https://wa.me/919599848914?text=Hello%20KD%20Movers%20and%20Packers%2C%20I%27d%20like%20a%20moving%20quote." target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp directly</span>
+            </a>
+            <a class="hero-action-link hero-action-ghost" href="#quote">Full quote planner ↓</a>
           </div>
+        </div>
 
-          <p class="form-error" id="hero-error" role="alert" hidden></p>
-
-          <button type="submit" class="button button-accent form-submit">Get WhatsApp Quote →</button>
-
-          <div class="panel-foot">
-            <span>Adding move date, floor, or item list?</span>
-            <a href="#quote">Full planner ↓</a>
+        <dl class="hero-ribbon">
+          <div>
+            <dt>Local office</dt>
+            <dd>Sec-21D, Faridabad</dd>
           </div>
-        </form>
+          <div>
+            <dt>Protection</dt>
+            <dd>Quilted blankets &amp; stretch wrap</dd>
+          </div>
+          <div>
+            <dt>Pricing</dt>
+            <dd>Written scope before booking</dd>
+          </div>
+          <div>
+            <dt>Dispatch</dt>
+            <dd>Direct KD moving crew</dd>
+          </div>
+        </dl>
       </div>
 
       <datalist id="ncr-places">

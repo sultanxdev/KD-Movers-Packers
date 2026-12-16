@@ -182,7 +182,7 @@ if (heroForm) {
       'Hello KD Movers and Packers, I would like a moving quote.',
       '',
       `Phone: ${phone}`,
-      `Service: ${service}`,
+      `Move type / service: ${service}`,
       moveSize ? `Move size: ${moveSize}` : '',
       `Moving from: ${from}`,
       `Moving to: ${to}`
