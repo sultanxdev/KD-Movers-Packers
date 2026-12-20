@@ -228,8 +228,8 @@ if (bookingForm) {
       validationError = 'Please enter a valid 10-digit mobile number.';
       phoneInput?.focus();
     } else if (!appliance) {
-      validationError = 'Please select your appliance.';
-      applianceSelect?.focus();
+      validationError = 'Please select your appliance above.';
+      document.querySelector('[data-appliance-chip]')?.focus();
     } else if (!issue) {
       validationError = 'Please select the issue or service needed.';
       issueSelect?.focus();
