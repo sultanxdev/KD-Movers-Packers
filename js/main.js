@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = '917564834291';
+const WHATSAPP_NUMBER = '918423402108';
 const BUSINESS_NAME = 'Glen service centre Ahmedabad & Gandhinagar';
 
 /* Mobile drawer toggle */
@@ -95,7 +95,7 @@ if (dateInput) {
 const copyPhoneBtn = document.querySelector('#copy-phone-btn');
 if (copyPhoneBtn) {
   copyPhoneBtn.addEventListener('click', async () => {
-    const text = copyPhoneBtn.getAttribute('data-copy-text') || '+91 75648 34291';
+    const text = copyPhoneBtn.getAttribute('data-copy-text') || '+91 84234 02108';
     try {
       await navigator.clipboard.writeText(text);
       copyPhoneBtn.textContent = 'Copied';

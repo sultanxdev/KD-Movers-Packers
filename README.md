@@ -2,7 +2,7 @@
 
 Doorstep kitchen appliance repair and servicing website for **Glen service centre Ahmedabad & Gandhinagar**.
 
-- **Phone / WhatsApp:** +91 75648 34291
+- **Phone / WhatsApp:** +91 84234 02108
 - **Address:** Shop no 03, Shubh sonal, Saral parivesh, B 203, Loc Rd, Shubh Sonal Society, Chandkheda, Ahmedabad, Gujarat 382424
 - **Tech stack:** Static HTML5, CSS3, Vanilla JavaScript (`Plus Jakarta Sans` + `Inter`), Vercel-ready via `vercel.json`.
 

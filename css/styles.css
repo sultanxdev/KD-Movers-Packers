@@ -1462,79 +1462,50 @@ h3 {
 }
 
 /* ============================================================
-   14. LIGHT EDITORIAL FOOTER (Balanced Columns + Crisp Watermark)
+   14. CLEAN LIGHT FOOTER
    ============================================================ */
 .site-footer-light {
-  position: relative;
-  overflow: hidden;
   background: var(--footer-bg);
   color: var(--indigo);
   border-top: 1px solid var(--line-strong);
-  padding-top: 68px;
-}
-
-.footer-inner {
-  position: relative;
-  z-index: 1;
+  padding: 56px 0 28px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 0.85fr 0.85fr;
-  gap: 40px;
-  padding-bottom: 46px;
+  grid-template-columns: 1.7fr 0.9fr 0.9fr;
+  gap: 48px;
+  padding-bottom: 36px;
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .footer-brand-name {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--indigo);
 }
 
 .footer-tagline {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   line-height: 1.55;
   color: var(--muted);
-  max-width: 310px;
-  margin-bottom: 16px;
-}
-
-.footer-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: var(--white);
-  border: 1px solid var(--line-strong);
-  color: var(--indigo-mid);
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.footer-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--terracotta);
-  flex-shrink: 0;
+  max-width: 390px;
+  margin-bottom: 18px;
 }
 
 .footer-contacts {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 11px;
+  gap: 10px;
 }
 
 .footer-contacts li {
@@ -1543,6 +1514,7 @@ h3 {
   gap: 9px;
   font-size: 0.9rem;
   color: var(--indigo-mid);
+  max-width: 440px;
 }
 
 .footer-contacts svg {
@@ -1556,7 +1528,7 @@ h3 {
 }
 
 .footer-copy-btn {
-  margin-left: 6px;
+  margin-left: 8px;
   padding: 2px 9px;
   border-radius: 6px;
   border: 1px solid var(--line-strong);
@@ -1577,7 +1549,7 @@ h3 {
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
   align-items: flex-start;
 }
 
@@ -1587,7 +1559,7 @@ h3 {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted-soft);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .footer-col a {
@@ -1605,7 +1577,7 @@ h3 {
 
 .footer-meta-bar {
   border-top: 1px solid var(--line-strong);
-  padding: 20px 0 12px;
+  padding: 18px 0 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1613,6 +1585,18 @@ h3 {
   flex-wrap: wrap;
   font-size: 0.84rem;
   color: var(--muted);
+}
+
+.footer-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-legal-links a:hover {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-top-link {
@@ -1628,24 +1612,7 @@ h3 {
 .footer-disclaimer {
   font-size: 0.78rem;
   color: var(--muted-soft);
-  max-width: 780px;
-  padding-bottom: 8px;
-}
-
-/* Properly framed watermark cropped cleanly at bottom edge */
-.footer-watermark {
-  font-family: var(--font-display);
-  font-size: clamp(4.2rem, 15.5vw, 13.5rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.82;
-  text-align: center;
-  color: rgba(17, 35, 61, 0.06);
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
-  margin-bottom: -0.16em;
-  padding-top: 8px;
+  margin: 0;
 }
 
 /* Legal pages */
@@ -1756,11 +1723,8 @@ h3 {
   }
 
   .footer-grid {
-    grid-template-columns: 1.3fr 1fr 1fr;
-  }
-
-  .footer-brand-col {
-    grid-column: 1 / -1;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 32px;
   }
 
   .trust-grid,
@@ -1935,13 +1899,17 @@ h3 {
   }
 
   .site-footer-light {
-    padding-top: 52px;
-    padding-bottom: 88px;
+    padding-top: 44px;
+    padding-bottom: 92px;
   }
 
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 28px 18px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
   }
 
   .footer-meta-bar {
