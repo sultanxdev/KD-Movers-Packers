@@ -1462,20 +1462,27 @@ h3 {
 }
 
 /* ============================================================
-   14. CLEAN LIGHT FOOTER
+   14. LIGHT EDITORIAL FOOTER
    ============================================================ */
 .site-footer-light {
+  position: relative;
+  overflow: hidden;
   background: var(--footer-bg);
   color: var(--indigo);
   border-top: 1px solid var(--line-strong);
-  padding: 56px 0 28px;
+  padding-top: 64px;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.7fr 0.9fr 0.9fr;
-  gap: 48px;
-  padding-bottom: 36px;
+  grid-template-columns: 1.45fr 0.85fr 0.85fr 0.85fr;
+  gap: 40px;
+  padding-bottom: 42px;
 }
 
 .footer-brand {
@@ -1577,26 +1584,13 @@ h3 {
 
 .footer-meta-bar {
   border-top: 1px solid var(--line-strong);
-  padding: 18px 0 8px;
+  padding: 18px 0 6px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
-  flex-wrap: wrap;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--muted);
-}
-
-.footer-legal-links {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.footer-legal-links a:hover {
-  color: var(--terracotta);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .footer-top-link {
@@ -1609,10 +1603,19 @@ h3 {
   color: var(--terracotta);
 }
 
-.footer-disclaimer {
-  font-size: 0.78rem;
-  color: var(--muted-soft);
-  margin: 0;
+.footer-watermark {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 15.5vw, 13.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+  text-align: center;
+  color: rgba(17, 35, 61, 0.06);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  margin-bottom: -0.16em;
+  padding-top: 10px;
 }
 
 /* Legal pages */
@@ -1723,8 +1726,12 @@ h3 {
   }
 
   .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-columns: 1.3fr 1fr 1fr;
     gap: 32px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
   }
 
   .trust-grid,
@@ -1899,8 +1906,8 @@ h3 {
   }
 
   .site-footer-light {
-    padding-top: 44px;
-    padding-bottom: 92px;
+    padding-top: 48px;
+    padding-bottom: 88px;
   }
 
   .footer-grid {
@@ -1913,9 +1920,7 @@ h3 {
   }
 
   .footer-meta-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    justify-content: flex-start;
   }
 
   .mobile-dock {
