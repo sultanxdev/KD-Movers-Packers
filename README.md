@@ -1,27 +1,29 @@
-# Sevak Nasha Mukti Kendra Agra
+# Glen service centre Ahmedabad & Gandhinagar
 
-Official website for **Sevak Nasha Mukti Kendra Agra** — confidential de-addiction counselling, rehabilitation programmes, and positive living support in Sikandra, Agra.
+Doorstep kitchen appliance repair and servicing website for **Glen service centre Ahmedabad & Gandhinagar**.
 
-- **Phone / WhatsApp:** +91 87556 88951
-- **Address:** Shop No 09, JAISINGHANI 64, GLOBAL CARE BY SNEH, Bhawna Estate, Bain Bazar, Sikandra, Agra, Uttar Pradesh 282007
+- **Phone / WhatsApp:** +91 84234 02108
+- **Address:** Shop no 03, Shubh sonal, Saral parivesh, B 203, Loc Rd, Shubh Sonal Society, Chandkheda, Ahmedabad, Gujarat 382424
 - **Tech stack:** Static HTML5, CSS3, Vanilla JavaScript (`Plus Jakarta Sans` + `Inter`), Vercel-ready via `vercel.json`.
 
 ## Folder Structure
 
 ```text
-├── index.html          # Main landing page
-├── privacy.html        # Privacy & confidentiality policy
+├── index.html          # Main landing page (14-section flow)
+├── privacy.html        # Privacy policy
 ├── terms.html          # Terms of service
 ├── vercel.json         # Clean URLs & caching headers
 ├── css/
-│   └── styles.css      # Design tokens, layout, responsive styles
+│   └── styles.css      # Design system, layout, responsive styles
 ├── js/
-│   └── main.js         # Pill navbar spy, confidential WhatsApp enquiry form
+│   └── main.js         # Pill navbar spy, booking form, copy helpers
 └── assets/
     ├── icons/
     │   └── favicon.svg
     └── images/
         ├── hero-heritage.jpg
-        ├── sevak-centre-front.jpg
-        └── residential-ward.jpg
+        ├── hob-burner-repair.jpg
+        ├── hob-ignition-service.jpg
+        ├── four-burner-flame-test.jpg
+        └── three-burner-stove-check.jpg
 ```

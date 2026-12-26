@@ -1,5 +1,5 @@
-const WHATSAPP_NUMBER = '918755688951';
-const CENTRE_NAME = 'Sevak Nasha Mukti Kendra Agra';
+const WHATSAPP_NUMBER = '918423402108';
+const BUSINESS_NAME = 'Glen service centre Ahmedabad & Gandhinagar';
 
 /* Mobile drawer toggle */
 const menuButton = document.querySelector('.menu-toggle');
@@ -76,11 +76,26 @@ if ('IntersectionObserver' in window && observedSections.length) {
   observedSections.forEach((section) => observer.observe(section));
 }
 
+/* Dynamic copyright year & date min */
+const yearEl = document.querySelector('#year');
+if (yearEl) {
+  yearEl.textContent = String(new Date().getFullYear());
+}
+
+const dateInput = document.querySelector('#book-date');
+if (dateInput) {
+  const now = new Date();
+  const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+  dateInput.min = localToday;
+}
+
 /* Inline footer phone copy button */
 const copyPhoneBtn = document.querySelector('#copy-phone-btn');
 if (copyPhoneBtn) {
   copyPhoneBtn.addEventListener('click', async () => {
-    const text = copyPhoneBtn.getAttribute('data-copy-text') || '+91 87556 88951';
+    const text = copyPhoneBtn.getAttribute('data-copy-text') || '+91 84234 02108';
     try {
       await navigator.clipboard.writeText(text);
       copyPhoneBtn.textContent = 'Copied';
@@ -93,32 +108,28 @@ if (copyPhoneBtn) {
   });
 }
 
-/* Confidential enquiry form & pre-fill helpers */
-const enquiryForm = document.querySelector('#enquiry-form');
-const nameInput = document.querySelector('#enquiry-name');
-const phoneInput = document.querySelector('#enquiry-phone');
-const supportInput = document.querySelector('#enquiry-support');
-const issueSelect = document.querySelector('#enquiry-issue');
-const areaInput = document.querySelector('#enquiry-area');
-const forSelect = document.querySelector('#enquiry-for');
-const timeSelect = document.querySelector('#enquiry-time');
-const notesInput = document.querySelector('#enquiry-notes');
+/* Booking form & pre-fill helpers */
+const bookingForm = document.querySelector('#booking-form');
+const nameInput = document.querySelector('#book-name');
+const phoneInput = document.querySelector('#book-phone');
+const applianceSelect = document.querySelector('#book-appliance');
+const issueSelect = document.querySelector('#book-issue');
+const areaInput = document.querySelector('#book-area');
+const slotSelect = document.querySelector('#book-slot');
+const detailsInput = document.querySelector('#book-details');
 const contextNote = document.querySelector('#form-context-note');
 const errorBox = document.querySelector('#form-error');
-const resultBox = document.querySelector('#enquiry-result');
-const previewBox = document.querySelector('#enquiry-preview');
+const resultBox = document.querySelector('#quote-result');
+const previewBox = document.querySelector('#quote-preview');
 const openWaLink = document.querySelector('#open-whatsapp-link');
-const copyBtn = document.querySelector('#copy-enquiry-btn');
-const supportChips = document.querySelectorAll('[data-support-chip]');
+const copyBtn = document.querySelector('#copy-quote-btn');
+const applianceChips = document.querySelectorAll('[data-appliance-chip]');
 
-function syncSupportChips(value) {
-  supportChips.forEach((chip) => {
-    const matches = chip.getAttribute('data-support-chip') === value;
+function syncApplianceChips(value) {
+  applianceChips.forEach((chip) => {
+    const matches = chip.getAttribute('data-appliance-chip') === value;
     chip.setAttribute('aria-pressed', String(matches));
   });
-  if (supportInput) {
-    supportInput.value = value || '';
-  }
 }
 
 function scrollToContact(focusEl) {
@@ -131,29 +142,42 @@ function scrollToContact(focusEl) {
   }
 }
 
-supportChips.forEach((chip) => {
+applianceChips.forEach((chip) => {
   chip.addEventListener('click', () => {
-    const value = chip.getAttribute('data-support-chip') || '';
+    const value = chip.getAttribute('data-appliance-chip') || '';
     const isPressed = chip.getAttribute('aria-pressed') === 'true';
-    syncSupportChips(isPressed ? '' : value);
+    if (isPressed) {
+      chip.setAttribute('aria-pressed', 'false');
+      if (applianceSelect) applianceSelect.value = '';
+    } else {
+      syncApplianceChips(value);
+      if (applianceSelect) applianceSelect.value = value;
+    }
   });
 });
 
-document.querySelectorAll('[data-select-support]').forEach((btn) => {
+if (applianceSelect) {
+  applianceSelect.addEventListener('change', () => {
+    syncApplianceChips(applianceSelect.value);
+  });
+}
+
+document.querySelectorAll('[data-select-appliance]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const support = btn.getAttribute('data-select-support') || '';
+    const appliance = btn.getAttribute('data-select-appliance') || '';
     const issue = btn.getAttribute('data-select-issue') || '';
 
-    if (support) {
-      syncSupportChips(support);
+    if (applianceSelect && appliance) {
+      applianceSelect.value = appliance;
+      syncApplianceChips(appliance);
     }
     if (issueSelect && issue) {
       issueSelect.value = issue;
     }
-    if (contextNote && support) {
+    if (contextNote && appliance) {
       contextNote.textContent = issue
-        ? `Selected: ${support}. Complete your contact details to open WhatsApp.`
-        : `Selected: ${support}. Complete your details below.`;
+        ? `Pre-selected: ${appliance} (${issue}). Complete your details below.`
+        : `Pre-selected: ${appliance}. Complete the remaining details below.`;
     }
     scrollToContact(nameInput);
   });
@@ -168,7 +192,7 @@ areaButtons.forEach((btn) => {
 
     if (areaInput) areaInput.value = selectedArea;
     if (contextNote && selectedArea) {
-      contextNote.textContent = `Area set to ${selectedArea}. Add your details to start a private WhatsApp chat.`;
+      contextNote.textContent = `Area set to ${selectedArea}. Add your appliance issue and mobile number.`;
     }
     scrollToContact(nameInput);
   });
@@ -182,35 +206,35 @@ function buildWhatsAppUrl(lines) {
   };
 }
 
-if (enquiryForm) {
-  enquiryForm.addEventListener('submit', (event) => {
+if (bookingForm) {
+  bookingForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const name = (nameInput?.value || '').trim();
     const phone = (phoneInput?.value || '').trim();
-    const support = (supportInput?.value || '').trim();
+    const appliance = (applianceSelect?.value || '').trim();
     const issue = (issueSelect?.value || '').trim();
     const area = (areaInput?.value || '').trim();
-    const forWhom = (forSelect?.value || '').trim();
-    const time = (timeSelect?.value || '').trim();
-    const notes = (notesInput?.value || '').trim();
+    const date = (dateInput?.value || '').trim();
+    const slot = (slotSelect?.value || '').trim();
+    const details = (detailsInput?.value || '').trim();
     const digitsOnly = phone.replace(/\D/g, '');
 
     let validationError = '';
-    if (!support) {
-      validationError = 'Please select the type of support needed above.';
-      document.querySelector('[data-support-chip]')?.focus();
-    } else if (!name) {
-      validationError = 'Please enter your name or initials.';
+    if (!name) {
+      validationError = 'Please enter your name.';
       nameInput?.focus();
     } else if (digitsOnly.length < 10) {
       validationError = 'Please enter a valid 10-digit mobile number.';
       phoneInput?.focus();
+    } else if (!appliance) {
+      validationError = 'Please select your appliance above.';
+      document.querySelector('[data-appliance-chip]')?.focus();
     } else if (!issue) {
-      validationError = 'Please choose how we can help.';
+      validationError = 'Please select the issue or service needed.';
       issueSelect?.focus();
     } else if (!area) {
-      validationError = 'Please enter your city or locality.';
+      validationError = 'Please enter your area, society, or landmark.';
       areaInput?.focus();
     }
 
@@ -228,16 +252,16 @@ if (enquiryForm) {
     }
 
     const { message, url } = buildWhatsAppUrl([
-      `Hello ${CENTRE_NAME}, I would like confidential guidance regarding de-addiction support.`,
+      `Hello ${BUSINESS_NAME}, I would like to book a doorstep service visit.`,
       '',
       `Name: ${name}`,
       `Mobile: ${phone}`,
-      `Enquiring for: ${forWhom}`,
-      `Support type: ${support}`,
-      `Requirement: ${issue}`,
-      `City / Locality: ${area}`,
-      time ? `Preferred time: ${time}` : '',
-      notes ? `Note: ${notes}` : ''
+      `Appliance: ${appliance}`,
+      `Issue / Service: ${issue}`,
+      `Area / Address: ${area}`,
+      date ? `Preferred date: ${date}` : '',
+      slot ? `Preferred slot: ${slot}` : '',
+      details ? `Notes: ${details}` : ''
     ]);
 
     if (previewBox && openWaLink && resultBox) {
